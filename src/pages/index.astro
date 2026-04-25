@@ -1,50 +1,403 @@
----
-import BaseHead from '../components/BaseHead.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
----
-
 <!doctype html>
 <html lang="en">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-	</head>
-	<body>
-		<Header />
-		<main>
-			<h1>🧑‍🚀 Hello, Astronaut!</h1>
-			<p>
-				Welcome to the official <a href="https://astro.build/">Astro</a> blog starter template. This
-				template serves as a lightweight, minimally-styled starting point for anyone looking to build
-				a personal website, blog, or portfolio with Astro.
-			</p>
-			<p>
-				This template comes with a few integrations already configured in your
-				<code>astro.config.mjs</code> file. You can customize your setup with
-				<a href="https://astro.build/integrations">Astro Integrations</a> to add tools like Tailwind,
-				React, or Vue to your project.
-			</p>
-			<p>Here are a few ideas on how to get started with the template:</p>
-			<ul>
-				<li>Edit this page in <code>src/pages/index.astro</code></li>
-				<li>Edit the site header items in <code>src/components/Header.astro</code></li>
-				<li>Add your name to the footer in <code>src/components/Footer.astro</code></li>
-				<li>Check out the included blog posts in <code>src/content/blog/</code></li>
-				<li>Customize the blog post page layout in <code>src/layouts/BlogPost.astro</code></li>
-			</ul>
-			<p>
-				Have fun! If you get stuck, remember to <a href="https://docs.astro.build/"
-					>read the docs
-				</a> or <a href="https://astro.build/chat">join us on Discord</a> to ask questions.
-			</p>
-			<p>
-				Looking for a blog template with a bit more personality? Check out <a
-					href="https://github.com/Charca/astro-blog-template"
-					>astro-blog-template
-				</a> by <a href="https://twitter.com/Charca">Maxi Ferreira</a>.
-			</p>
-		</main>
-		<Footer />
-	</body>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Elysian AV | Hospitality AV Integration for Bars & Restaurants</title>
+    <meta name="description" content="Elysian AV designs, installs, and remotely supports turnkey AV systems for bars, restaurants, and hospitality venues.">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.min.css">
+    <style>
+    :root {
+        --primary: #c9a45c;
+        --primary-hover: #d8b86f;
+        --primary-focus: rgba(201, 164, 92, .25);
+        --background-color: #080a0f;
+        --card-background-color: #10131c;
+        --h1-color: #f7f1e6;
+        --h2-color: #f7f1e6;
+        --h3-color: #d9caa8;
+        --color: #d8dce6;
+        --muted-color: #99a2b6;
+        --muted-border-color: rgba(255, 255, 255, .1);
+        --form-element-background-color: #151924;
+        --form-element-border-color: rgba(255, 255, 255, .16)
+    }
+
+    html {
+        scroll-behavior:smooth
+    }
+
+    body {
+        background: radial-gradient(circle at 15% 10%, rgba(201, 164, 92, .18), transparent 34rem), radial-gradient(circle at 85% 0%, rgba(74, 101, 168, .16), transparent 30rem), linear-gradient(180deg, #080a0f 0%, #0b0e15 48%, #080a0f 100%)
+    }
+
+    nav.container-fluid {
+        padding: 1rem 2rem;
+        backdrop-filter: blur(14px);
+        background: rgba(8, 10, 15, .72);
+        border-bottom: 1px solid rgba(255, 255, 255, .08);
+        position: sticky;
+        top: 0;
+        z-index:20
+    }
+
+    nav strong {
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        color: #f7f1e6
+    }
+
+    main.container {
+        padding-top: 5rem;
+        padding-bottom:5rem
+    }
+
+    .grid {
+        align-items: center;
+        gap:3rem
+    }
+
+    .eyebrow {
+        display: inline-flex;
+        color: var(--primary);
+        font-size: .83rem;
+        font-weight: 700;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+        margin-bottom:1rem
+    }
+
+    .hero h1 {
+        font-size: clamp(2.4rem, 6vw, 5rem);
+        line-height: .95;
+        letter-spacing: -.055em;
+        margin-bottom:1.25rem
+    }
+
+    .hero p.lead {
+        font-size: clamp(1.1rem, 2vw, 1.35rem);
+        max-width: 62ch;
+        color: #e6e8ef;
+        margin-bottom:2rem
+    }
+
+    .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        align-items: center;
+        margin: 2rem 0
+    }
+
+    .actions a[role="button"] {
+        margin:0
+    }
+
+    .secondary-link {
+        color: #f7f1e6;
+        text-decoration: none;
+        border-bottom: 1px solid rgba(247, 241, 230, .35)
+    }
+
+    figure.hero-card {
+        border-radius: 1.35rem;
+        overflow: hidden;
+        box-shadow: 0 30px 80px rgba(0, 0, 0, .45), inset 0 0 0 1px rgba(255, 255, 255, .08);
+        background: #111621;
+        margin: 0;
+        transform:rotate(.5deg)
+    }
+
+    figure.hero-card img {
+        width: 100%;
+        height: 520px;
+        object-fit: cover;
+        filter:saturate(.94) contrast(1.08) brightness(.82)
+    }
+
+    figure.hero-card figcaption {
+        padding: .85rem 1rem;
+        color:var(--muted-color)
+    }
+
+    figure.hero-card figcaption a {
+        color: var(--muted-color)
+    }
+
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+        margin-top:2rem
+    }
+
+    .stat {
+        border: 1px solid rgba(255, 255, 255, .09);
+        border-radius: 1rem;
+        padding: 1.1rem;
+        background:rgba(255, 255, 255, .035)
+    }
+
+    .stat strong {
+        display: block;
+        color: #f7f1e6;
+        font-size:1.35rem
+    }
+
+    .stat span {
+        font-size: .88rem;
+        color: var(--muted-color)
+    }
+
+    .section-pad {
+        padding:5rem 0
+    }
+
+    .section-pad article {
+        border: 1px solid rgba(255, 255, 255, .09);
+        box-shadow:0 20px 60px rgba(0, 0, 0, .22)
+    }
+
+    .cards {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+        margin-top:2rem
+    }
+
+    .service-card {
+        background: rgba(255, 255, 255, .04);
+        border: 1px solid rgba(255, 255, 255, .09);
+        border-radius: 1rem;
+        padding:1.35rem
+    }
+
+    .service-card h3 {
+        margin-bottom:.55rem
+    }
+
+    .service-card p {
+        color: var(--muted-color);
+        margin-bottom:0
+    }
+
+    .split {
+        display: grid;
+        grid-template-columns: .9fr 1.1fr;
+        gap: 3rem;
+        align-items:center
+    }
+
+    .feature-img {
+        border-radius: 1.2rem;
+        width: 100%;
+        height: 420px;
+        object-fit: cover;
+        box-shadow:0 24px 65px rgba(0, 0, 0, .35)
+    }
+
+    ul.clean {
+        padding-left: 1.1rem;
+        color:#d8dce6
+    }
+
+    ul.clean li {
+        margin-bottom:.55rem
+    }
+
+    .tier {
+        border-left: 3px solid var(--primary);
+        padding-left: 1rem;
+        margin: 1.25rem 0;
+        color: #d8dce6
+    }
+
+    section[aria-label="Subscribe example"] {
+        padding: 5rem 0;
+        background: rgba(255, 255, 255, .035);
+        border-top: 1px solid rgba(255, 255, 255, .08);
+        border-bottom: 1px solid rgba(255, 255, 255, .08)
+    }
+
+    section[aria-label="Subscribe example"] article {
+        background: linear-gradient(135deg, rgba(201, 164, 92, .13), rgba(255, 255, 255, .035));
+        border:1px solid rgba(201, 164, 92, .24)
+    }
+
+    footer.container {
+        padding: 2.5rem 0 4rem
+    }
+
+    @media (max-width: 900px) {
+        nav.container-fluid {
+            padding:.75rem 1rem
+        }
+
+        nav ul:last-child li:nth-child(1), nav ul:last-child li:nth-child(2) {
+            display:none
+        }
+
+        main.container {
+            padding-top:3rem
+        }
+
+        figure.hero-card img {
+            height:360px
+        }
+
+        .stats, .cards, .split {
+            grid-template-columns: 1fr
+        }
+    }
+    </style>
+</head>
+<body>
+    <nav class="container-fluid">
+        <ul>
+            <li>
+                <strong>Elysian AV</strong>
+            </li>
+        </ul>
+        <ul>
+            <li>
+                <a href="#services">Services</a>
+            </li>
+            <li>
+                <a href="#approach">Approach</a>
+            </li>
+            <li>
+                <a href="#contact" role="button">Book a walkthrough</a>
+            </li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <div class="grid">
+            <section class="hero">
+                <span class="eyebrow">Hospitality AV Integration</span>
+                <hgroup>
+                    <h1>AV systems built for busy bars and restaurants.</h1>
+                    <h3>Turnkey sound, video, lighting, networking, and control — designed so your staff can run the room with confidence.</h3>
+                </hgroup>
+                <p class="lead">Elysian AV designs, installs, and remotely supports professional AV systems for hospitality venues. We replace confusing remotes, consumer gear, and patchwork setups with clean installations and simple one-touch control for music, TVs, live inputs, DJs, and lighting.</p>
+                <div class="actions">
+                    <a href="#contact" role="button">Start a project</a>
+                    <a class="secondary-link" href="#services">Explore services</a>
+                </div>
+                <div class="stats" aria-label="Elysian AV highlights">
+                    <div class="stat">
+                        <strong>Turnkey</strong>
+                        <span>Design, equipment, installation, programming, and training.</span>
+                    </div>
+                    <div class="stat">
+                        <strong>Simple</strong>
+                        <span>Operator-friendly controls for real hospitality teams.</span>
+                    </div>
+                    <div class="stat">
+                        <strong>Supported</strong>
+                        <span>Remote monitoring, tuning, updates, and priority service.</span>
+                    </div>
+                </div>
+            </section>
+            <section>
+                <figure class="hero-card">
+                    <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1400&q=85" alt="Modern restaurant bar with warm lighting">
+                    <figcaption>
+                        <a href="https://unsplash.com" target="_blank">Stock hospitality image via Unsplash</a>
+                    </figcaption>
+                </figure>
+            </section>
+        </div>
+    </main>
+
+    <section id="services" class="container section-pad">
+        <article>
+            <hgroup>
+                <h2>Built around the way hospitality venues actually operate.</h2>
+                <h3>Professional systems that are powerful in the rack and simple at the bar.</h3>
+            </hgroup>
+            <p>Bars and restaurants need AV that works every day, under pressure, with multiple managers, bartenders, servers, DJs, game-day crowds, private events, and changing playlists. Elysian AV engineers standardized, scalable systems that keep the guest experience consistent without making staff troubleshoot technology.</p>
+            <div class="cards">
+                <div class="service-card">
+                    <h3>Audio systems</h3>
+                    <p>Background music, zone control, live inputs, DJ feeds, patios, dining rooms, restrooms, and bar areas tuned for clear, even coverage.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Video & TV audio</h3>
+                    <p>Displays, source routing, sports packages, matrix switching, and clean TV-audio control so staff can manage game-day chaos faster.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Lighting & control</h3>
+                    <p>Integrated lighting scenes, one-touch presets, and simplified interfaces that make opening, service, events, and closing easier.</p>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <section id="approach" class="container section-pad">
+        <div class="split">
+            <img class="feature-img" src="https://images.unsplash.com/photo-1559329007-40df8a9345d8?auto=format&fit=crop&w=1400&q=85" alt="Restaurant dining room with lighting and atmosphere">
+            <article>
+                <hgroup>
+                    <h2>One-touch control. Remote-first support.</h2>
+                    <h3>The Elysian AV difference is what happens after install day.</h3>
+                </hgroup>
+                <p>Our systems are designed around a clean control experience for owners and front-of-house staff. Instead of a maze of receivers, remotes, inputs, and guesswork, your team gets intuitive scenes and controls that match the way your venue runs.</p>
+                <ul class="clean">
+                    <li>Music zones for bar, dining, patio, private rooms, and restrooms.</li>
+                    <li>Fast TV audio routing for sports, events, and watch parties.</li>
+                    <li>DJ, live music, microphone, and event inputs labeled clearly.</li>
+                    <li>Remote monitoring, firmware updates, tuning, and priority support plans.</li>
+                    <li>Secure system documentation for device info, IPs, logins, and service history.</li>
+                </ul>
+            </article>
+        </div>
+    </section>
+
+    <section class="container section-pad">
+        <article>
+            <hgroup>
+                <h2>Good / Better / Best system packages</h2>
+                <h3>Standardized designs that quote faster and scale cleanly.</h3>
+            </hgroup>
+            <p>Every venue is different, but the core needs are familiar. Elysian AV uses repeatable system tiers to help owners understand scope, budget, and capabilities quickly.</p>
+            <div class="tier">
+                <strong>Good:</strong>
+                 reliable background music, basic TV audio, clean wiring, and simple staff controls.
+            </div>
+            <div class="tier">
+                <strong>Better:</strong>
+                 expanded zones, multi-source routing, improved control interface, display planning, and remote service readiness.
+            </div>
+            <div class="tier">
+                <strong>Best:</strong>
+                 full-room AV integration with advanced source routing, lighting scenes, live/DJ support, remote monitoring, and priority service coverage.
+            </div>
+        </article>
+    </section>
+
+    <section aria-label="Subscribe example" id="contact">
+        <div class="container">
+            <article>
+                <hgroup>
+                    <h2>Plan your next opening, refresh, or AV rescue.</h2>
+                    <h3>Tell us about your venue and we’ll help map the right system.</h3>
+                </hgroup>
+                <form class="grid">
+                    <input type="text" id="firstname" name="firstname" placeholder="First name" aria-label="First name" required>
+                    <input type="email" id="email" name="email" placeholder="Email address" aria-label="Email address" required>
+                    <button type="submit" onclick="event.preventDefault()">Request a walkthrough</button>
+                </form>
+            </article>
+        </div>
+    </section>
+
+    <footer class="container">
+        <small>
+            <a href="https://ElysianAV.com">ElysianAV.com</a>
+             • 
+            <a href="#contact">Contact Elysian AV</a>
+        </small>
+    </footer>
+</body>
 </html>
